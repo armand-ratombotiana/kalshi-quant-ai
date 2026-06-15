@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KALSHI OMEGA X — Constitutional Institutional Forecasting OS</title>
+  <meta name="description" content="Constitutional Institutional Forecasting Operating System v15.0 Supreme Edition. Multi-agent quantitative research, Bayesian forecasting, and decision governance platform.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lightweight Charts (TradingView) -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.309.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Initializing OMEGA X Engine…</div>
+    <div class="loading-version">v15.1 SUPREME EDITION · 26 ENGINES · 11 AGENTS</div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Kill Switch Banner -->
+  <div id="killSwitchBanner" class="kill-switch-banner">
+    <i data-lucide="alert-triangle" style="width:16px;height:16px;"></i>
+    <span id="killSwitchMessage">FORECAST KILL SWITCH ACTIVE — REASSESS IMMEDIATELY</span>
+  </div>
+
+  <div class="app">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">Ω</div>
+          <div class="sidebar-logo-text">
+            <div class="sidebar-logo-title">KALSHI OMEGA X</div>
+            <div class="sidebar-logo-subtitle">Forecasting OS</div>
+            <div class="sidebar-version">v15.0 Supreme</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Intelligence</div>
+        <a class="nav-item active" data-view="command" id="nav-command">
+          <i data-lucide="layout-dashboard" class="nav-item-icon"></i>
+          <span>Command Center</span>
+        </a>
+        <a class="nav-item" data-view="scanner" id="nav-scanner">
+          <i data-lucide="scan-search" class="nav-item-icon"></i>
+          <span>Market Scanner</span>
+          <span class="nav-item-badge" id="marketCount">—</span>
+        </a>
+        <a class="nav-item" data-view="analysis" id="nav-analysis">
+          <i data-lucide="brain-circuit" class="nav-item-icon"></i>
+          <span>Deep Analysis</span>
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top: var(--space-md);">Management</div>
+        <a class="nav-item" data-view="portfolio" id="nav-portfolio">
+          <i data-lucide="pie-chart" class="nav-item-icon"></i>
+          <span>Portfolio</span>
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top: var(--space-md);">Governance</div>
+        <a class="nav-item" data-view="calibration" id="nav-calibration">
+          <i data-lucide="target" class="nav-item-icon"></i>
+          <span>Calibration</span>
+        </a>
+        <a class="nav-item" data-view="governance" id="nav-governance">
+          <i data-lucide="shield-check" class="nav-item-icon"></i>
+          <span>Governance</span>
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top: var(--space-md);">System</div>
+        <a class="nav-item" data-view="settings" id="nav-settings">
+          <i data-lucide="settings" class="nav-item-icon"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status">
+          <div class="status-dot"></div>
+          <span>Live — <span id="lastRefresh" class="refresh-timer">syncing…</span></span>
+        </div>
+        <div class="sidebar-regime" id="sidebarRegime">REGIME: ANALYZING</div>
+        <div class="keyboard-hint" style="margin-top:var(--space-sm);opacity:0.5;">Keys: 1-7 views · R refresh · ? help</div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+      <!-- ===== COMMAND CENTER VIEW ===== -->
+      <div class="view active" id="view-command">
+        <div class="page-header">
+          <h1 class="page-title">Command Center</h1>
+          <p class="page-subtitle">Constitutional Institutional Forecasting OS — Real-time intelligence overview</p>
+        </div>
+
+        <div class="stats-grid" id="commandStats">
+          <div class="stat-card">
+            <div class="stat-label">Markets Analyzed</div>
+            <div class="stat-value" id="cmdMarketsAnalyzed">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Opportunities</div>
+            <div class="stat-value text-emerald" id="cmdOpportunities">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg. Confidence</div>
+            <div class="stat-value" id="cmdAvgConfidence">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Forecast Grade</div>
+            <div class="stat-value text-gold" id="cmdAvgGrade">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Market Regime</div>
+            <div class="stat-value" id="cmdRegime"><span class="regime-indicator event-driven"><span class="regime-dot"></span> Analyzing</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Kill Switch</div>
+            <div class="stat-value text-emerald" id="cmdKillSwitch">INACTIVE</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card two-col">
+            <div class="card-header">
+              <h2 class="card-title">Top Opportunities</h2>
+              <span class="text-tertiary" style="font-size:0.65rem;">Ranked by risk-adjusted EV</span>
+            </div>
+            <div id="topOpportunities">
+              <div class="empty-state">
+                <div class="empty-state-text">Scanning markets…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Constitutional Directives</h2>
+            </div>
+            <div id="directivesList">
+              <div class="agent-list">
+                <ul class="agent-list" style="font-size:0.7rem;">
+                  <li>Truth over narrative</li>
+                  <li>Calibration over confidence</li>
+                  <li>Expected value over prediction frequency</li>
+                  <li>Capital preservation over opportunity capture</li>
+                  <li>Evidence over intuition</li>
+                  <li>Disconfirming evidence receives priority</li>
+                  <li>Distributions over point estimates</li>
+                  <li>Risk-adjusted return over raw return</li>
+                  <li>Model accountability over complexity</li>
+                  <li>Unknowns must always be disclosed</li>
+                  <li>No forecast when evidence is below threshold</li>
+                  <li>No trade is a valid optimal decision</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card two-col">
+            <div class="card-header">
+              <h2 class="card-title">Active Alerts</h2>
+            </div>
+            <div id="activeAlerts">
+              <div class="empty-state">
+                <div class="empty-state-text">No active alerts</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">System Health</h2>
+            </div>
+            <div>
+              <div class="detail-row"><span class="detail-label">API Status</span><span class="detail-value text-emerald" id="sysApiStatus">Online</span></div>
+              <div class="detail-row"><span class="detail-label">Cache Hit Rate</span><span class="detail-value" id="sysCacheRate">—</span></div>
+              <div class="detail-row"><span class="detail-label">Last Refresh</span><span class="detail-value" id="sysLastRefresh">—</span></div>
+              <div class="detail-row"><span class="detail-label">Model Version</span><span class="detail-value text-gold">v15.0</span></div>
+              <div class="detail-row"><span class="detail-label">Forecasts Today</span><span class="detail-value" id="sysForecastCount">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SCANNER VIEW ===== -->
+      <div class="view" id="view-scanner">
+        <div class="page-header">
+          <h1 class="page-title">Market Scanner</h1>
+          <p class="page-subtitle">Live prediction market intelligence — sorted by risk-adjusted edge</p>
+        </div>
+
+        <div class="stats-grid" id="scannerStats">
+          <div class="stat-card">
+            <div class="stat-label">Markets Analyzed</div>
+            <div class="stat-value" id="statMarketsAnalyzed">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Opportunities Found</div>
+            <div class="stat-value text-emerald" id="statOpportunities">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg. Confidence</div>
+            <div class="stat-value" id="statAvgConfidence">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Volume (24h)</div>
+            <div class="stat-value" id="statTotalVolume">—</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-search">
+            <i data-lucide="search" class="filter-search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search markets…" autocomplete="off">
+          </div>
+          <div class="filter-chips" id="categoryFilters">
+            <button class="filter-chip active" data-category="all">All</button>
+            <button class="filter-chip" data-category="politics">Politics</button>
+            <button class="filter-chip" data-category="crypto">Crypto</button>
+            <button class="filter-chip" data-category="sports">Sports</button>
+            <button class="filter-chip" data-category="entertainment">Entertainment</button>
+            <button class="filter-chip" data-category="economics">Economics</button>
+            <button class="filter-chip" data-category="weather">Weather</button>
+            <button class="filter-chip" data-category="science">Science</button>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="Scanner.loadMarkets()" title="Refresh (R)" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;">
+            <i data-lucide="refresh-cw" style="width:12px;height:12px;"></i> Refresh
+          </button>
+          <select class="filter-sort-select" id="sortSelect">
+            <option value="edge">Sort: Highest Edge</option>
+            <option value="confidence">Sort: Confidence</option>
+            <option value="grade">Sort: Forecast Grade</option>
+            <option value="volume">Sort: Volume (24h)</option>
+            <option value="liquidity">Sort: Liquidity</option>
+            <option value="probability">Sort: Probability</option>
+          </select>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table" id="marketsTable">
+            <thead>
+              <tr>
+                <th style="width: 32%;">Market</th>
+                <th>Prob.</th>
+                <th>Est. Prob.</th>
+                <th>Edge</th>
+                <th>Confidence</th>
+                <th>Grade</th>
+                <th>Volume 24h</th>
+                <th>Signal</th>
+              </tr>
+            </thead>
+            <tbody id="marketsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align: center; padding: var(--space-lg);">
+          <button class="btn btn-secondary" id="loadMoreBtn" style="display: none;">Load More Markets</button>
+        </div>
+      </div>
+
+      <!-- ===== ANALYSIS VIEW ===== -->
+      <div class="view" id="view-analysis">
+        <div class="back-btn" id="backToScanner">
+          <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+          <span>Back to Scanner</span>
+        </div>
+
+        <!-- Market Header -->
+        <div class="market-detail-header" id="analysisHeader" style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+          <img class="market-cell-icon" id="analysisIcon" src="" alt="" style="width:48px;height:48px;border-radius:var(--radius-md);">
+          <div>
+            <h1 id="analysisTitle" style="font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">Select a market to analyze</h1>
+            <div id="analysisMeta" style="font-size:0.75rem;color:var(--text-secondary);margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-main" id="analysisMainContent">
+            <!-- All 29 sections rendered by JS -->
+            <div class="empty-state">
+              <div class="empty-state-title">Full OMEGA X Analysis</div>
+              <div class="empty-state-text">Select a market from the scanner to run the complete 26-step execution pipeline with all 11 agents.</div>
+            </div>
+          </div>
+
+          <!-- Analysis Sidebar: Agent Panels -->
+          <div class="analysis-sidebar" id="analysisSidebar">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Agent Framework</h2>
+              </div>
+              <div id="agentPanels">
+                <!-- Agent panels rendered by JS -->
+                <div style="padding:var(--space-md);font-size:0.78rem;color:var(--text-tertiary);">
+                  Agents will activate when a market is selected for analysis.
+                </div>
+              </div>
+            </div>
+
+            <!-- Position Calculator -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Position Calculator</h2>
+              </div>
+              <div class="position-calc">
+                <div class="position-calc-field">
+                  <label for="calcCapital">Capital ($)</label>
+                  <input type="number" id="calcCapital" value="10000" min="100">
+                </div>
+                <div class="position-calc-field">
+                  <label for="calcMaxRisk">Max Risk (%)</label>
+                  <input type="number" id="calcMaxRisk" value="5" min="0.5" max="20" step="0.5">
+                </div>
+                <div class="position-calc-result" id="positionCalcResult">
+                  <div class="stat-label">Recommended Position</div>
+                  <div class="stat-value text-gold" id="calcPositionSize">$0.00</div>
+                  <div class="stat-change neutral" id="calcPositionPct">0% of capital</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Book -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Order Book</h2>
+              </div>
+              <div class="orderbook" id="orderbookDisplay">
+                <div class="orderbook-side" id="orderbookBids">
+                  <div style="font-size:0.65rem;color:var(--text-tertiary);margin-bottom:4px;text-align:center;">BIDS</div>
+                </div>
+                <div class="orderbook-side" id="orderbookAsks">
+                  <div style="font-size:0.65rem;color:var(--text-tertiary);margin-bottom:4px;text-align:center;">ASKS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PORTFOLIO VIEW ===== -->
+      <div class="view" id="view-portfolio">
+        <div class="page-header">
+          <h1 class="page-title">Portfolio</h1>
+          <p class="page-subtitle">Simulated position tracking, risk management, and drawdown monitoring</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Capital</div>
+            <div class="stat-value" id="portfolioCapital">$10,000.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Allocated</div>
+            <div class="stat-value" id="portfolioAllocated">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Open P&L</div>
+            <div class="stat-value" id="portfolioPnL">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Positions</div>
+            <div class="stat-value" id="portfolioPositions">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Daily Drawdown</div>
+            <div class="stat-value text-emerald" id="portfolioDailyDD">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Monthly Drawdown</div>
+            <div class="stat-value text-emerald" id="portfolioMonthlyDD">0%</div>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Open Positions</h2>
+              <button class="btn btn-sm btn-secondary" id="addPositionBtn">+ Add Position</button>
+            </div>
+            <div id="positionsList">
+              <div class="empty-state">
+                <div class="empty-state-title">No positions yet</div>
+                <div class="empty-state-text">Analyze markets and add simulated positions to track your portfolio.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card mb-md">
+              <div class="card-header">
+                <h2 class="card-title">Exposure Analysis</h2>
+              </div>
+              <div id="exposureChart" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                <canvas id="exposureCanvas" width="200" height="200"></canvas>
+              </div>
+              <div id="exposureLegend" style="margin-top: var(--space-md);"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Risk Constraints</h2>
+              </div>
+              <div class="detail-row"><span class="detail-label">Max Position (5%)</span><span class="detail-value text-emerald" id="constraintPosition">OK</span></div>
+              <div class="detail-row"><span class="detail-label">Max Theme (20%)</span><span class="detail-value text-emerald" id="constraintTheme">OK</span></div>
+              <div class="detail-row"><span class="detail-label">Max Correlated (15%)</span><span class="detail-value text-emerald" id="constraintCorrelated">OK</span></div>
+              <div class="detail-row"><span class="detail-label">Max Tail Risk (10%)</span><span class="detail-value text-emerald" id="constraintTail">OK</span></div>
+              <div class="detail-row"><span class="detail-label">Daily Drawdown (2%)</span><span class="detail-value text-emerald" id="constraintDailyDD">OK</span></div>
+              <div class="detail-row"><span class="detail-label">Monthly Drawdown (8%)</span><span class="detail-value text-emerald" id="constraintMonthlyDD">OK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CALIBRATION VIEW ===== -->
+      <div class="view" id="view-calibration">
+        <div class="page-header">
+          <h1 class="page-title">Calibration</h1>
+          <p class="page-subtitle">Forecast accuracy tracking, Brier scores, and calibration curves</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Forecasts</div>
+            <div class="stat-value" id="calTotalForecasts">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Brier Score</div>
+            <div class="stat-value text-gold" id="calBrierScore">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Log Loss</div>
+            <div class="stat-value" id="calLogLoss">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Calibration Error</div>
+            <div class="stat-value" id="calCalibrationError">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sharpness</div>
+            <div class="stat-value" id="calSharpness">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Discrimination</div>
+            <div class="stat-value" id="calDiscrimination">—</div>
+          </div>
+        </div>
+
+        <div class="card mb-lg">
+          <div class="card-header">
+            <h2 class="card-title">Calibration by Probability Bucket</h2>
+          </div>
+          <div id="calibrationBuckets">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="card mb-lg">
+          <div class="card-header">
+            <h2 class="card-title">Forecast History</h2>
+          </div>
+          <div id="forecastHistory">
+            <div class="empty-state">
+              <div class="empty-state-text">Forecasts will appear here as markets resolve.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== GOVERNANCE VIEW ===== -->
+      <div class="view" id="view-governance">
+        <div class="page-header">
+          <h1 class="page-title">Governance</h1>
+          <p class="page-subtitle">Model version tracking, forecast accountability records, and post-mortem analysis</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Model Version</div>
+            <div class="stat-value text-gold">v15.0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Forecasts</div>
+            <div class="stat-value" id="govActiveForecasts">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Decision Quality</div>
+            <div class="stat-value" id="govDecisionQuality">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Accountability Records</div>
+            <div class="stat-value" id="govAccountabilityCount">0</div>
+          </div>
+        </div>
+
+        <div class="card mb-lg">
+          <div class="card-header">
+            <h2 class="card-title">Model Governance</h2>
+          </div>
+          <div>
+            <div class="detail-row"><span class="detail-label">Model Version</span><span class="detail-value">OMEGA X v15.0</span></div>
+            <div class="detail-row"><span class="detail-label">Architecture</span><span class="detail-value">26 Engines / 11 Agents</span></div>
+            <div class="detail-row"><span class="detail-label">Pipeline Steps</span><span class="detail-value">26</span></div>
+            <div class="detail-row"><span class="detail-label">Output Sections</span><span class="detail-value">29</span></div>
+            <div class="detail-row"><span class="detail-label">Constitutional Directives</span><span class="detail-value">12</span></div>
+            <div class="detail-row"><span class="detail-label">Committee Members</span><span class="detail-value">6</span></div>
+            <div class="detail-row"><span class="detail-label">Approval Threshold</span><span class="detail-value">4 of 6</span></div>
+            <div class="detail-row"><span class="detail-label">Min Trade Grade</span><span class="detail-value">B</span></div>
+          </div>
+        </div>
+
+        <div class="card mb-lg">
+          <div class="card-header">
+            <h2 class="card-title">Known Model Weaknesses</h2>
+          </div>
+          <ul class="agent-list">
+            <li>No access to real-time news feeds or social media APIs</li>
+            <li>Market microstructure analysis limited to available order book data</li>
+            <li>Bayesian priors constructed from market price rather than independent data</li>
+            <li>No machine learning model — simulated via heuristic ensemble</li>
+            <li>Calibration database starts empty — requires history for accuracy</li>
+            <li>Position sizing uses simplified Kelly criterion</li>
+          </ul>
+        </div>
+
+        <div class="card mb-lg">
+          <div class="card-header">
+            <h2 class="card-title">Accountability Log</h2>
+          </div>
+          <div id="accountabilityLog">
+            <div class="empty-state">
+              <div class="empty-state-text">Forecast accountability records will appear here.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Post-Mortem Log</h2>
+          </div>
+          <div id="postMortemLog">
+            <div class="empty-state">
+              <div class="empty-state-text">Post-mortem analyses will appear after market resolution.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS VIEW ===== -->
+      <div class="view" id="view-settings">
+        <div class="page-header">
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Configure constitutional parameters and risk management rules</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);max-width:900px;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Risk Parameters</h2>
+            </div>
+            <div class="position-calc">
+              <div class="position-calc-field">
+                <label>Portfolio Capital ($)</label>
+                <input type="number" id="settingsCapital" value="10000" min="100">
+              </div>
+              <div class="position-calc-field">
+                <label>Min Confidence for Trade</label>
+                <input type="number" id="settingsMinConfidence" value="70" min="0" max="100">
+              </div>
+              <div class="position-calc-field">
+                <label>Min Edge for Trade (%)</label>
+                <input type="number" id="settingsMinEdge" value="8" min="1" max="50">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Single Position (%)</label>
+                <input type="number" id="settingsMaxPosition" value="5" min="1" max="25">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Theme Exposure (%)</label>
+                <input type="number" id="settingsMaxTheme" value="20" min="1" max="50">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Correlated Exposure (%)</label>
+                <input type="number" id="settingsMaxCorrelated" value="15" min="1" max="50">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Tail Risk Exposure (%)</label>
+                <input type="number" id="settingsMaxTailRisk" value="10" min="1" max="50">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Daily Drawdown (%)</label>
+                <input type="number" id="settingsMaxDailyDD" value="2" min="0.5" max="10" step="0.5">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Monthly Drawdown (%)</label>
+                <input type="number" id="settingsMaxMonthlyDD" value="8" min="1" max="30">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Scanner & System</h2>
+            </div>
+            <div class="position-calc">
+              <div class="position-calc-field">
+                <label>Refresh Interval (seconds)</label>
+                <input type="number" id="settingsRefresh" value="60" min="15" max="600">
+              </div>
+              <div class="position-calc-field">
+                <label>Min Volume (24h)</label>
+                <input type="number" id="settingsMinVolume" value="1000" min="0">
+              </div>
+              <div class="position-calc-field">
+                <label>Min Liquidity ($)</label>
+                <input type="number" id="settingsMinLiquidity" value="500" min="0">
+              </div>
+              <div class="position-calc-field">
+                <label>Max Markets to Load</label>
+                <input type="number" id="settingsMaxMarkets" value="100" min="10" max="500">
+              </div>
+              <div class="position-calc-field">
+                <label>Committee Approval Threshold</label>
+                <input type="number" id="settingsCommitteeThreshold" value="4" min="1" max="6">
+              </div>
+              <div class="position-calc-field">
+                <label>Min Forecast Grade for Trade</label>
+                <select id="settingsMinGrade">
+                  <option value="A+">A+</option>
+                  <option value="A">A</option>
+                  <option value="B" selected>B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                </select>
+              </div>
+              <div class="position-calc-field">
+                <label>Forecast Stability Threshold (%)</label>
+                <input type="number" id="settingsStabilityThreshold" value="15" min="5" max="50">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg); max-width: 900px;">
+          <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+          <button class="btn btn-secondary" id="resetSettingsBtn" style="margin-left: var(--space-sm);">Reset Defaults</button>
+        </div>
+
+        <div class="card mt-lg" style="max-width: 900px;">
+          <div class="card-header">
+            <h2 class="card-title">About</h2>
+          </div>
+          <div class="agent-text">
+            <p><strong>KALSHI OMEGA X</strong> is a Constitutional Institutional Forecasting Operating System.</p>
+            <p style="margin-top: var(--space-sm);">It combines 26 engines, 11 specialized agents, and a 6-member investment committee to produce 29-section institutional-grade forecasts with full governance, calibration tracking, and accountability.</p>
+            <p style="margin-top: var(--space-sm); color: var(--accent-amber);">⚠ This is a decision-support tool. It does not execute trades. No trade is always a valid decision. Always do your own research.</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JS Modules (loaded in dependency order) -->
+  <script src="js/api.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/agents.js"></script>
+  <script src="js/forecast.js"></script>
+  <script src="js/risk.js"></script>
+  <script src="js/governance.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/calibration.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
